@@ -1,0 +1,71 @@
+{
+	"name": "@absolutejs/components",
+	"version": "0.1.0",
+	"description": "Ready-made, restyleable interface parts for AbsoluteJS services. Sign in, sign up and a user menu inside your own pages.",
+	"type": "module",
+	"license": "Apache-2.0",
+	"author": "Alex Kahn",
+	"homepage": "https://github.com/absolutejs/components",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/absolutejs/components.git"
+	},
+	"bugs": {
+		"url": "https://github.com/absolutejs/components/issues"
+	},
+	"sideEffects": [
+		"**/*.css"
+	],
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"exports": {
+		"./auth": {
+			"types": "./dist/auth/core/index.d.ts",
+			"default": "./dist/auth/core/index.js"
+		},
+		"./auth/react": {
+			"types": "./dist/auth/react/index.d.ts",
+			"default": "./dist/auth/react/index.js"
+		},
+		"./auth/styles.css": "./dist/auth/styles.css"
+	},
+	"scripts": {
+		"build": "bun scripts/build.ts",
+		"format": "prettier --write .",
+		"lint": "eslint .",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"devDependencies": {
+		"@absolutejs/auth": "0.125.0",
+		"@eslint-community/eslint-plugin-eslint-comments": "4.7.2",
+		"@eslint/js": "10.0.1",
+		"@stylistic/eslint-plugin": "5.10.0",
+		"@types/bun": "^1.5.0",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"elysia": "2.0.0-rc.0",
+		"eslint": "10.0.3",
+		"eslint-plugin-absolute": "0.19.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"prettier": "3.8.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"typescript": "5.9.3",
+		"typescript-eslint": "8.57.0"
+	}
+}

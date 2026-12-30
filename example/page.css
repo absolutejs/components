@@ -1,0 +1,75 @@
+:root {
+	background: light-dark(#eef1ec, #14201c);
+	color: light-dark(#17231e, #edf3ee);
+	color-scheme: light dark;
+	font:
+		1rem/1.5 system-ui,
+		sans-serif;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+body {
+	margin: 0 auto;
+	max-width: 68rem;
+	padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+header {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	min-height: 3rem;
+}
+header strong {
+	font-size: 1.25rem;
+}
+main {
+	align-items: center;
+	display: grid;
+	gap: clamp(2rem, 6vw, 5rem);
+	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+	margin-top: clamp(1.5rem, 6vh, 5rem);
+}
+h1 {
+	font-size: clamp(2.25rem, 5vw, 3.5rem);
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	margin: 0 0 1rem;
+	text-wrap: balance;
+}
+fieldset {
+	border: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem 1.25rem;
+	margin: 1.25rem 0 0;
+	padding: 0;
+}
+legend {
+	font-weight: 600;
+	margin-bottom: 0.375rem;
+	padding: 0;
+}
+
+/* The same component three ways. The first is how it comes. */
+.harbor {
+	--abs-auth-accent: #0b6e4f;
+	--abs-auth-on-accent: #ffffff;
+	--abs-auth-radius: 1.5rem;
+	--abs-auth-surface: light-dark(#fbfdf9, #1d2d27);
+}
+.ticket {
+	--abs-auth-accent: #ffd23f;
+	--abs-auth-on-accent: #111111;
+	--abs-auth-line: light-dark(#111111, #ffd23f);
+	--abs-auth-radius: 0px;
+	border: 2px solid var(--abs-auth-line);
+	box-shadow: 0.5rem 0.5rem 0 var(--abs-auth-line);
+	font-family: ui-monospace, monospace;
+}
+.ticket .abs-auth-button {
+	border: 2px solid var(--abs-auth-line);
+}
