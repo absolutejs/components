@@ -1,5 +1,16 @@
-/* No Tailwind here, and ours comes first: whatever follows still wins. */
+/* No Tailwind here. The reset is one that many sites have, and must not flatten the form. */
 @import '../auth/styles.css';
+
+* {
+	margin: 0;
+	padding: 0;
+}
+button,
+input {
+	background: none;
+	border: 0;
+	font: inherit;
+}
 
 :root {
 	background: light-dark(#eef1ec, #14201c);

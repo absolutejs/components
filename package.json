@@ -48,7 +48,14 @@
 			"types": "./dist/auth/react/index.d.ts",
 			"default": "./dist/auth/react/index.js"
 		},
-		"./auth/styles.css": "./dist/auth/styles.css",
+		"./auth/styles.css": {
+			"types": "./dist/auth/styles.css.d.ts",
+			"default": "./dist/auth/styles.css"
+		},
+		"./auth/tailwind.css": {
+			"types": "./dist/auth/tailwind.css.d.ts",
+			"default": "./dist/auth/tailwind.css"
+		},
 		"./auth/svelte": {
 			"types": "./dist/auth/svelte/index.d.ts",
 			"svelte": "./dist/auth/svelte/index.js",

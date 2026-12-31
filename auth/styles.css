@@ -2,288 +2,284 @@
  * dark (your `color-scheme`). Change any of it with the variables, with classes of your own,
  * or leave this file out and style every part yourself.
  *
- * It sits in the layer that Tailwind keeps for components, so your own CSS and Tailwind's
- * classes both win over it, whichever is loaded first. */
-@layer theme, base, components, utilities;
-@layer components.absolutejs-auth {
-	.abs-auth,
-	.abs-auth-dropdown {
-		--_accent: var(
-			--abs-auth-accent,
-			var(--abs-auth-chosen-accent, light-dark(#18181b, #fafafa))
-		);
-		--_on-accent: var(
-			--abs-auth-on-accent,
-			var(--abs-auth-chosen-on-accent, light-dark(#ffffff, #18181b))
-		);
-		--_surface: var(--abs-auth-surface, light-dark(#ffffff, #18181b));
-		--_ink: var(--abs-auth-ink, light-dark(#18181b, #fafafa));
-		--_soft: var(--abs-auth-soft, light-dark(#52525b, #a1a1aa));
-		--_line: var(--abs-auth-line, light-dark(#a1a1aa, #71717a));
-		--_problem: var(--abs-auth-problem, light-dark(#b91c1c, #fca5a5));
-		--_radius: var(--abs-auth-radius, 0.5rem);
+ * `tailwind.css` is the same, in the layer that Tailwind keeps for components, so that
+ * Tailwind's classes win over it whichever is loaded first. The build writes it. */
+.abs-auth,
+.abs-auth-dropdown {
+	--_accent: var(
+		--abs-auth-accent,
+		var(--abs-auth-chosen-accent, light-dark(#18181b, #fafafa))
+	);
+	--_on-accent: var(
+		--abs-auth-on-accent,
+		var(--abs-auth-chosen-on-accent, light-dark(#ffffff, #18181b))
+	);
+	--_surface: var(--abs-auth-surface, light-dark(#ffffff, #18181b));
+	--_ink: var(--abs-auth-ink, light-dark(#18181b, #fafafa));
+	--_soft: var(--abs-auth-soft, light-dark(#52525b, #a1a1aa));
+	--_line: var(--abs-auth-line, light-dark(#a1a1aa, #71717a));
+	--_problem: var(--abs-auth-problem, light-dark(#b91c1c, #fca5a5));
+	--_radius: var(--abs-auth-radius, 0.5rem);
 
-		box-sizing: border-box;
-		color: var(--_ink);
-		font: inherit;
-		line-height: 1.5;
-	}
-	.abs-auth *,
-	.abs-auth-dropdown * {
-		box-sizing: border-box;
-	}
-	.abs-auth [hidden],
-	.abs-auth-dropdown [hidden] {
-		display: none;
-	}
+	box-sizing: border-box;
+	color: var(--_ink);
+	font: inherit;
+	line-height: 1.5;
+}
+.abs-auth *,
+.abs-auth-dropdown * {
+	box-sizing: border-box;
+}
+.abs-auth [hidden],
+.abs-auth-dropdown [hidden] {
+	display: none;
+}
 
-	.abs-auth {
-		background: var(--_surface);
-		border: 1px solid color-mix(in srgb, var(--_line) 45%, var(--_surface));
-		border-radius: calc(var(--_radius) * 1.75);
-		display: grid;
-		gap: var(--abs-auth-gap, 1.25rem);
-		max-width: 26rem;
-		padding: var(--abs-auth-padding, clamp(1.25rem, 6cqi, 2rem));
-		width: 100%;
-	}
-	.abs-auth-title {
-		font-size: 1.5rem;
-		font-weight: 650;
-		letter-spacing: -0.015em;
-		line-height: 1.25;
-		margin: 0;
-	}
-	.abs-auth-badge,
-	.abs-auth-divider,
-	.abs-auth-note,
-	.abs-auth-problem {
-		margin: 0;
-	}
-	.abs-auth-form,
-	.abs-auth-others {
-		display: grid;
-		gap: 1rem;
-	}
-	.abs-auth-others {
-		gap: 0.625rem;
-	}
-	.abs-auth-field {
-		display: grid;
-		gap: 0.375rem;
-	}
-	.abs-auth-label {
-		font-weight: 550;
-	}
-	.abs-auth-hint {
-		color: var(--_soft);
-		font-size: 0.875rem;
-	}
-	.abs-auth-input {
-		background: transparent;
-		border: 1px solid var(--_line);
-		border-radius: var(--_radius);
-		color: inherit;
-		font: inherit;
-		/* Phones zoom into anything smaller. */
-		font-size: max(1rem, 16px);
-		padding: 0.625rem 0.75rem;
-		width: 100%;
-	}
-	.abs-auth-button,
-	.abs-auth-other,
-	.abs-auth-trigger {
-		align-items: center;
-		background: var(--_accent);
-		border: 1px solid transparent;
-		border-radius: var(--_radius);
-		color: var(--_on-accent);
-		cursor: pointer;
-		display: flex;
-		font: inherit;
-		font-weight: 600;
-		gap: 0.625rem;
-		justify-content: center;
-		min-height: 2.875rem;
-		padding: 0.5rem 1rem;
-		text-decoration: none;
-	}
-	.abs-auth-button:hover,
-	.abs-auth-trigger:hover {
-		filter: brightness(1.1);
-	}
-	.abs-auth-other {
-		background: transparent;
-		border-color: var(--_line);
-		color: inherit;
-	}
-	.abs-auth-other:hover {
-		background: color-mix(in srgb, currentColor 7%, transparent);
-		filter: none;
-	}
-	.abs-auth button:disabled,
-	.abs-auth-item:disabled {
-		cursor: progress;
-		opacity: 0.6;
-	}
-	.abs-auth-mark {
-		flex: none;
-		height: 1.25rem;
-		object-fit: contain;
-		width: 1.25rem;
-	}
-	.abs-auth-divider {
-		align-items: center;
-		color: var(--_soft);
-		display: flex;
-		gap: 0.75rem;
-	}
-	.abs-auth-divider::after,
-	.abs-auth-divider::before {
-		background: color-mix(in srgb, var(--_line) 45%, transparent);
-		content: '';
-		flex: 1;
-		height: 1px;
-	}
-	.abs-auth-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
-		justify-content: space-between;
-	}
-	.abs-auth-link {
-		background: none;
-		border: 0;
-		color: inherit;
-		cursor: pointer;
-		font: inherit;
-		padding: 0.25rem 0;
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-	.abs-auth-problem {
-		color: var(--_problem);
-	}
-	.abs-auth-problem:empty {
-		display: none;
-	}
-	.abs-auth-badge {
-		color: var(--_soft);
-		font-size: 0.875rem;
-		text-align: center;
-	}
-	.abs-auth-badge a {
-		color: inherit;
-		font-weight: 600;
-	}
+.abs-auth {
+	background: var(--_surface);
+	border: 1px solid color-mix(in srgb, var(--_line) 45%, var(--_surface));
+	border-radius: calc(var(--_radius) * 1.75);
+	display: grid;
+	gap: var(--abs-auth-gap, 1.25rem);
+	max-width: 26rem;
+	padding: var(--abs-auth-padding, clamp(1.25rem, 6cqi, 2rem));
+	width: 100%;
+}
+.abs-auth-title {
+	font-size: 1.5rem;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	line-height: 1.25;
+	margin: 0;
+}
+.abs-auth-badge,
+.abs-auth-divider,
+.abs-auth-note,
+.abs-auth-problem {
+	margin: 0;
+}
+.abs-auth-form,
+.abs-auth-others {
+	display: grid;
+	gap: 1rem;
+}
+.abs-auth-others {
+	gap: 0.625rem;
+}
+.abs-auth-field {
+	display: grid;
+	gap: 0.375rem;
+}
+.abs-auth-label {
+	font-weight: 550;
+}
+.abs-auth-hint {
+	color: var(--_soft);
+	font-size: 0.875rem;
+}
+.abs-auth-input {
+	background: transparent;
+	border: 1px solid var(--_line);
+	border-radius: var(--_radius);
+	color: inherit;
+	font: inherit;
+	/* Phones zoom into anything smaller. */
+	font-size: max(1rem, 16px);
+	padding: 0.625rem 0.75rem;
+	width: 100%;
+}
+.abs-auth-button,
+.abs-auth-other,
+.abs-auth-trigger {
+	align-items: center;
+	background: var(--_accent);
+	border: 1px solid transparent;
+	border-radius: var(--_radius);
+	color: var(--_on-accent);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-weight: 600;
+	gap: 0.625rem;
+	justify-content: center;
+	min-height: 2.875rem;
+	padding: 0.5rem 1rem;
+	text-decoration: none;
+}
+.abs-auth-button:hover,
+.abs-auth-trigger:hover {
+	filter: brightness(1.1);
+}
+.abs-auth-other {
+	background: transparent;
+	border-color: var(--_line);
+	color: inherit;
+}
+.abs-auth-other:hover {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+	filter: none;
+}
+.abs-auth button:disabled,
+.abs-auth-item:disabled {
+	cursor: progress;
+	opacity: 0.6;
+}
+.abs-auth-mark {
+	flex: none;
+	height: 1.25rem;
+	object-fit: contain;
+	width: 1.25rem;
+}
+.abs-auth-divider {
+	align-items: center;
+	color: var(--_soft);
+	display: flex;
+	gap: 0.75rem;
+}
+.abs-auth-divider::after,
+.abs-auth-divider::before {
+	background: color-mix(in srgb, var(--_line) 45%, transparent);
+	content: '';
+	flex: 1;
+	height: 1px;
+}
+.abs-auth-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	justify-content: space-between;
+}
+.abs-auth-link {
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	padding: 0.25rem 0;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.abs-auth-problem {
+	color: var(--_problem);
+}
+.abs-auth-problem:empty {
+	display: none;
+}
+.abs-auth-badge {
+	color: var(--_soft);
+	font-size: 0.875rem;
+	text-align: center;
+}
+.abs-auth-badge a {
+	color: inherit;
+	font-weight: 600;
+}
 
-	.abs-auth-dropdown {
-		display: inline-block;
-		position: relative;
+.abs-auth-dropdown {
+	display: inline-block;
+	position: relative;
+}
+.abs-auth-avatar {
+	align-items: center;
+	background: var(--_accent);
+	border: 0;
+	border-radius: 50%;
+	color: var(--_on-accent);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-weight: 650;
+	height: 2.5rem;
+	justify-content: center;
+	overflow: hidden;
+	padding: 0;
+	width: 2.5rem;
+}
+.abs-auth-avatar img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+.abs-auth-trigger {
+	min-height: 2.5rem;
+}
+.abs-auth-menu,
+.abs-auth-panel {
+	background: var(--_surface);
+	border: 1px solid color-mix(in srgb, var(--_line) 45%, var(--_surface));
+	border-radius: calc(var(--_radius) * 1.75);
+	box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+	inset-inline-end: 0;
+	margin-top: 0.5rem;
+	max-height: calc(100dvh - 5rem);
+	max-width: calc(100vw - 2rem);
+	overflow: auto;
+	position: absolute;
+	text-align: start;
+	z-index: 50;
+}
+.abs-auth-menu {
+	border-radius: calc(var(--_radius) * 1.25);
+	display: grid;
+	min-width: 15rem;
+	padding: 0.375rem;
+}
+.abs-auth-panel {
+	width: 24rem;
+}
+.abs-auth-panel .abs-auth {
+	background: none;
+	border: 0;
+	max-width: none;
+}
+/* On a phone it takes the width of the screen. */
+@media (max-width: 30rem) {
+	.abs-auth-panel {
+		inset-inline: 1rem;
+		position: fixed;
+		width: auto;
 	}
-	.abs-auth-avatar {
-		align-items: center;
-		background: var(--_accent);
-		border: 0;
-		border-radius: 50%;
-		color: var(--_on-accent);
-		cursor: pointer;
-		display: flex;
-		font: inherit;
-		font-weight: 650;
-		height: 2.5rem;
-		justify-content: center;
-		overflow: hidden;
-		padding: 0;
-		width: 2.5rem;
-	}
-	.abs-auth-avatar img {
-		height: 100%;
-		object-fit: cover;
-		width: 100%;
-	}
-	.abs-auth-trigger {
-		min-height: 2.5rem;
-	}
+}
+@media (prefers-reduced-motion: no-preference) {
 	.abs-auth-menu,
 	.abs-auth-panel {
-		background: var(--_surface);
-		border: 1px solid color-mix(in srgb, var(--_line) 45%, var(--_surface));
-		border-radius: calc(var(--_radius) * 1.75);
-		box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
-		inset-inline-end: 0;
-		margin-top: 0.5rem;
-		max-height: calc(100dvh - 5rem);
-		max-width: calc(100vw - 2rem);
-		overflow: auto;
-		position: absolute;
-		text-align: start;
-		z-index: 50;
+		animation: abs-auth-open 0.14s ease-out;
+		transform-origin: top right;
 	}
-	.abs-auth-menu {
-		border-radius: calc(var(--_radius) * 1.25);
-		display: grid;
-		min-width: 15rem;
-		padding: 0.375rem;
-	}
-	.abs-auth-panel {
-		width: 24rem;
-	}
-	.abs-auth-panel .abs-auth {
-		background: none;
-		border: 0;
-		max-width: none;
-	}
-	/* On a phone it takes the width of the screen. */
-	@media (max-width: 30rem) {
-		.abs-auth-panel {
-			inset-inline: 1rem;
-			position: fixed;
-			width: auto;
+	@keyframes abs-auth-open {
+		from {
+			opacity: 0;
+			transform: translateY(-0.375rem) scale(0.98);
 		}
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		.abs-auth-menu,
-		.abs-auth-panel {
-			animation: abs-auth-open 0.14s ease-out;
-			transform-origin: top right;
-		}
-		@keyframes abs-auth-open {
-			from {
-				opacity: 0;
-				transform: translateY(-0.375rem) scale(0.98);
-			}
-		}
-	}
-	.abs-auth-person {
-		border-bottom: 1px solid
-			color-mix(in srgb, var(--_line) 35%, transparent);
-		display: grid;
-		margin: 0 0 0.375rem;
-		overflow-wrap: anywhere;
-		padding: 0.5rem 0.625rem 0.75rem;
-	}
-	.abs-auth-person strong + span {
-		color: var(--_soft);
-	}
-	.abs-auth-item {
-		background: none;
-		border: 0;
-		border-radius: var(--_radius);
-		color: inherit;
-		cursor: pointer;
-		font: inherit;
-		padding: 0.5rem 0.625rem;
-		text-align: start;
-		text-decoration: none;
-	}
-	.abs-auth-item:hover {
-		background: color-mix(in srgb, currentColor 8%, transparent);
-	}
+}
+.abs-auth-person {
+	border-bottom: 1px solid color-mix(in srgb, var(--_line) 35%, transparent);
+	display: grid;
+	margin: 0 0 0.375rem;
+	overflow-wrap: anywhere;
+	padding: 0.5rem 0.625rem 0.75rem;
+}
+.abs-auth-person strong + span {
+	color: var(--_soft);
+}
+.abs-auth-item {
+	background: none;
+	border: 0;
+	border-radius: var(--_radius);
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	padding: 0.5rem 0.625rem;
+	text-align: start;
+	text-decoration: none;
+}
+.abs-auth-item:hover {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
 
-	.abs-auth :focus-visible,
-	.abs-auth-dropdown :focus-visible {
-		outline: 2px solid var(--_accent);
-		outline-offset: 2px;
-	}
+.abs-auth :focus-visible,
+.abs-auth-dropdown :focus-visible {
+	outline: 2px solid var(--_accent);
+	outline-offset: 2px;
 }

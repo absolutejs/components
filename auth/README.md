@@ -102,8 +102,9 @@ chosen for your sign-in. From a little to everything:
 }
 ```
 
-**Your own classes on any part**, Tailwind's for example. They win over ours, whichever is
-loaded first (Tailwind 4).
+**Your own classes on any part.** With Tailwind 4, load `auth/tailwind.css` instead of
+`auth/styles.css`: the same look, where Tailwind's classes win over it. With your own CSS, load
+yours after ours.
 
 ```tsx
 <AuthDropdown classNames={{ button: 'rounded-full bg-fuchsia-600', title: 'text-3xl' }} … />

@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '../auth/styles.css';
+@import '../dist/auth/tailwind.css';
 
 @custom-variant dark {
 	@media (prefers-color-scheme: dark) {

@@ -1,4 +1,5 @@
 import { cp, mkdir, readdir, rename, rm } from 'node:fs/promises';
+import { writeTailwindStyles } from './tailwindStyles';
 
 /* One file per file, so that every framework's part shares the same engine. */
 await rm('dist', { force: true, recursive: true });
@@ -22,6 +23,10 @@ await move('dist/svelte/src');
 await move('dist/svelte/types');
 await rm('dist/svelte', { recursive: true });
 await cp('auth/styles.css', 'dist/auth/styles.css');
+await writeTailwindStyles('dist/auth/tailwind.css');
+// TypeScript asks for these when a stylesheet is imported.
+await Bun.write('dist/auth/styles.css.d.ts', 'export {};\n');
+await Bun.write('dist/auth/tailwind.css.d.ts', 'export {};\n');
 
 /* Browsers and Node's own way of finding modules want whole file names. */
 const written = [...new Bun.Glob('dist/**/*.{js,ts,svelte}').scanSync('.')];
