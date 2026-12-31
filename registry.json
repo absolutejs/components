@@ -50,9 +50,8 @@
 			"registryDependencies": ["button", "input", "label"],
 			"files": [
 				{
-					"path": "registry/vue/AuthForm.vue",
-					"type": "registry:component",
-					"target": "@components/AuthForm.vue"
+					"path": "registry/vue/components/AuthForm.vue",
+					"type": "registry:component"
 				}
 			]
 		},
@@ -71,14 +70,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/vue/AuthForm.vue",
-					"type": "registry:component",
-					"target": "@components/AuthForm.vue"
+					"path": "registry/vue/components/AuthForm.vue",
+					"type": "registry:component"
 				},
 				{
-					"path": "registry/vue/AuthDropdown.vue",
-					"type": "registry:component",
-					"target": "@components/AuthDropdown.vue"
+					"path": "registry/vue/components/AuthDropdown.vue",
+					"type": "registry:component"
 				}
 			]
 		}
