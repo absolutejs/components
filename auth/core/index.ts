@@ -22,5 +22,6 @@ export {
 	type AuthScreen,
 	type AuthValues
 } from './screen';
+export { createPreviewFlow } from './preview';
 export type { AuthOffer, AuthProvider } from './service';
 export { DEFAULT_TEXTS, type AuthTexts } from './texts';

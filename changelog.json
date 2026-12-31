@@ -1,0 +1,16 @@
+{
+	"contract": 1,
+	"name": "@absolutejs/components",
+	"releases": [
+		{
+			"changes": [
+				{
+					"kind": "added",
+					"summary": "Sign in, sign up, password reset and a user menu inside your own pages, for React, Vue, Svelte, Angular, HTML and HTMX, and a command that copies them into a shadcn project"
+				}
+			],
+			"date": "2026-12-31",
+			"version": "0.1.0"
+		}
+	]
+}

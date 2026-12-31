@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test';
 import { createAuthFlow } from '../auth/core/flow';
+import { createPreviewFlow } from '../auth/core/preview';
 
 const SERVICE = 'https://acme.absoluteauth.com';
 const realFetch = globalThis.fetch;
@@ -141,4 +142,21 @@ test('a page that may not sign people in keeps a way to the hosted page', async 
 	await flow.start();
 	expect(flow.getState()).toMatchObject({ busy: false, view: 'elsewhere' });
 	expect(flow.loginUrl).toBe('/oauth2/absolutejs/authorization');
+});
+
+test('a preview walks through the steps and contacts nobody', async () => {
+	const sent = serve({});
+	const signedIn: string[] = [];
+	const flow = createPreviewFlow({}, (email) => void signedIn.push(email));
+	await flow.start();
+	await flow.goTo('https://elsewhere.example');
+	expect(flow.getState().problem?.code).toBe('preview');
+	await flow.signIn('ann@example.com', 'secret');
+	await flow.signUp('bob@example.com');
+	await flow.checkCode('1');
+	expect(flow.getState().view).toBe('password');
+	await flow.choosePassword('secret');
+	expect(signedIn).toEqual(['ann@example.com', 'bob@example.com']);
+	expect(flow.getState().view).toBe('sign-in');
+	expect(sent).toEqual([]);
 });

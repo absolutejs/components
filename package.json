@@ -20,9 +20,11 @@
 		"**/auth/htmx/index.js"
 	],
 	"files": [
-		"dist",
+		"CHANGELOG.md",
+		"LICENSE",
 		"README.md",
-		"LICENSE"
+		"changelog.json",
+		"dist"
 	],
 	"exports": {
 		"./auth": {
@@ -60,10 +62,12 @@
 	},
 	"scripts": {
 		"build": "bun scripts/build.ts",
+		"check:package": "absolute-changelog check",
 		"format": "prettier --write .",
 		"lint": "eslint .",
 		"test": "bun test",
-		"typecheck": "tsc --noEmit && ngc --project tsconfig.angular.json --noEmit && svelte-check --tsconfig ./tsconfig.json"
+		"typecheck": "tsc --noEmit && ngc --project tsconfig.angular.json --noEmit && svelte-check --tsconfig ./tsconfig.json",
+		"prepublishOnly": "bun run check:package"
 	},
 	"peerDependencies": {
 		"@angular/common": ">=21",
@@ -94,6 +98,7 @@
 	},
 	"devDependencies": {
 		"@absolutejs/auth": "0.125.0",
+		"@absolutejs/changelog": "^0.10.6",
 		"@angular/common": "21.2.6",
 		"@angular/compiler": "21.2.6",
 		"@angular/compiler-cli": "21.2.6",

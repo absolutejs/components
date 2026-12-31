@@ -6,6 +6,7 @@
       "name": "@absolutejs/components",
       "devDependencies": {
         "@absolutejs/auth": "0.125.0",
+        "@absolutejs/changelog": "^0.10.6",
         "@angular/common": "21.2.6",
         "@angular/compiler": "21.2.6",
         "@angular/compiler-cli": "21.2.6",
@@ -56,6 +57,8 @@
   },
   "packages": {
     "@absolutejs/auth": ["@absolutejs/auth@0.125.0", "", { "dependencies": { "@absolutejs/linked-providers": "0.1.0", "@absolutejs/manifest": "^0.10.0", "@neondatabase/serverless": ">=1.0.0 <2.0.0", "@opentelemetry/api": ">=1.9.1 <2.0.0", "@simplewebauthn/browser": ">=13.3.0 <14.0.0", "citra": ">=0.32.3 <0.33.0", "typebox": "^1.3.16" }, "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0", "@node-saml/node-saml": ">=5.1.0 <6", "@simplewebauthn/server": ">=13.3.2 <14", "drizzle-orm": ">=1.0.0-rc.6 <2", "elysia": "^2.0.0-rc.0", "react": ">=18 <20", "solid-js": ">=1.9.14 <2", "svelte": ">=5.56.7 <6", "vue": ">=3.5.40 <4" }, "optionalPeers": ["@absolutejs/health", "@node-saml/node-saml", "@simplewebauthn/server", "react", "solid-js", "svelte", "vue"], "bin": { "absolute-auth": "dist/cli/migrate.js" } }, "sha512-Q42SdJJSc6krlr+SkTWYMcdDnQLa1f3oGEmlNz/T8IZ6mnk7Lseyhl2uBQ5aLOD5TyDnKdbjVSkvL9W7OQVSjQ=="],
+
+    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.6", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-KJtg671t0smBpLoKRgxlgD7j9mzBdev3jKu7NFCV5GrNrHidKVzfMHauK/SFMJh0dtDNJ1KZMWNRKhZ9P2o++w=="],
 
     "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.1.0", "", { "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-2LdrJbbIqtTljsESW8QawGSiZVubVrfgnrOi5G1ekSUwK29DzDSugz8j3IjyyOYprnJ2U+0RT6zzsAFOg4zB5A=="],
 

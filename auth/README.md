@@ -70,6 +70,23 @@ session yourself, listen for `abs-sign-out`.
 `SignIn`, `SignUp` and `ForgotPassword` are the form on its own (`<abs-sign-in>` and so on), and
 `UserButton` is the menu on its own. The forms lead to each other, so one is enough.
 
+## Or copy it into your project
+
+If your project uses [shadcn](https://ui.shadcn.com), one command puts the form and the dropdown
+in your own `components` folder, made from your own buttons, inputs and colors. The files are
+yours to change. What does the signing in stays in this package, so its fixes still reach you.
+
+```sh
+# React
+npx shadcn@latest add absolutejs/components/auth-dropdown
+# Vue
+npx shadcn-vue@latest add absolutejs/components/vue-auth-dropdown
+# Svelte
+npx shadcn-svelte@latest add https://raw.githubusercontent.com/absolutejs/components/main/r/svelte/auth-dropdown.json
+```
+
+For the form without the dropdown, end it in `auth-form` instead.
+
 ## Make it yours
 
 It uses your page's font, and follows its light or dark `color-scheme`. The accent is the one
@@ -109,3 +126,8 @@ buttons, links and problems, and what to call when they are used.
 
 Google and the other providers, a company's own sign-in, and passkeys. They all come back to
 your app.
+
+## In a style guide or a test
+
+`createPreviewFlow()` moves from step to step like the real one and sends nothing anywhere:
+`<SignIn flow={createPreviewFlow()} />`.

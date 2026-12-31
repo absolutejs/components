@@ -4,3 +4,5 @@ bun.lock
 registry/vue
 registry/svelte
 r
+changelog.json
+CHANGELOG.md
