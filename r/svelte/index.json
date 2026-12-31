@@ -1,0 +1,34 @@
+[
+	{
+		"name": "auth-form",
+		"title": "Sign-in form",
+		"type": "registry:component",
+		"description": "Sign in, create an account and reset a password with hosted sign-in from absoluteauth.com.",
+		"dependencies": [
+			"@absolutejs/components"
+		],
+		"registryDependencies": [
+			"button",
+			"input",
+			"label"
+		],
+		"relativeUrl": "auth-form.json"
+	},
+	{
+		"name": "auth-dropdown",
+		"title": "Sign-in dropdown",
+		"type": "registry:component",
+		"description": "A sign-in button that opens the form, and once somebody is signed in, their picture and menu.",
+		"dependencies": [
+			"@absolutejs/components"
+		],
+		"registryDependencies": [
+			"avatar",
+			"button",
+			"input",
+			"label",
+			"popover"
+		],
+		"relativeUrl": "auth-dropdown.json"
+	}
+]

@@ -3,3 +3,4 @@ node_modules
 bun.lock
 registry/vue
 registry/svelte
+r
