@@ -1,7 +1,17 @@
-# Planned AbsoluteJS components
+# @absolutejs/components
 
-## WebMCP approval prompt
+Ready-made interface parts for AbsoluteJS services, for React, Vue, Svelte, Angular, HTML and
+HTMX. They follow your page's font and colors, and every part of them can be restyled.
 
-The future `@absolutejs/components` library should provide an accessible prompt for applications using `@absolutejs/webmcp`. Show the application's own description of the consequence and the validated arguments relevant to the decision. Support keyboard interaction, denial, expiry, and an explicit approval for a single request. Let the application redact sensitive fields before display.
+- [Sign in](auth/README.md): a sign-in dropdown, forms and a user menu for apps that use
+  hosted sign-in from [absoluteauth.com](https://absoluteauth.com).
 
-Keep rendering and focus management here. The WebMCP package owns the authorization callback, input fingerprint, approval-required outcome, and audit receipt. The application binds the decision to the signed-in user, tool, and exact input, using its approval service to enforce expiry and single use.
+## Work on it
+
+```sh
+bun install
+bun run build
+bun run typecheck && bun run lint && bun test
+```
+
+`example/` is a small shop with a page for each framework.
