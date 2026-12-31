@@ -149,7 +149,7 @@ test('a preview walks through the steps and contacts nobody', async () => {
 	const signedIn: string[] = [];
 	const flow = createPreviewFlow({}, (email) => void signedIn.push(email));
 	await flow.start();
-	await flow.goTo('https://elsewhere.example');
+	await flow.goTo('passkey');
 	expect(flow.getState().problem?.code).toBe('preview');
 	await flow.signIn('ann@example.com', 'secret');
 	await flow.signUp('bob@example.com');
