@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { AuthProvider } from '../core/service';
 
-type MarkProps = Pick<AuthProvider, 'icon'> & { className: string };
+type MarkProps = Pick<AuthProvider, 'icon'> & { className?: string };
 
 /** A provider's mark. An inked one takes the color of the text around it. */
 export const Mark = ({ className, icon }: MarkProps) => {

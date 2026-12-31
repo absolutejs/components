@@ -8,6 +8,7 @@ export {
 } from './flow';
 export {
 	AUTH_PARTS,
+	initialsOf,
 	type AuthClassNames,
 	type AuthPart,
 	type AuthUser

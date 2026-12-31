@@ -7,7 +7,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-	{ ignores: ['dist/**', 'node_modules/**'] },
+	{ ignores: ['registry/**', 'dist/**', 'node_modules/**'] },
 	{
 		// Exceptions belong in this file, narrow and explained, never in the code.
 		linterOptions: {

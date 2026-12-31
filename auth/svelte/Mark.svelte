@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { AuthProvider } from '../core/service';
 
-	type MarkProps = Pick<AuthProvider, 'icon'> & { class: string };
+	type MarkProps = Pick<AuthProvider, 'icon'> & { class?: string };
 	const { class: className, icon }: MarkProps = $props();
 	const id = $props.id();
 </script>

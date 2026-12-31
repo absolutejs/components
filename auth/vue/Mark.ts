@@ -1,10 +1,10 @@
-import { h, type VNode } from 'vue';
+import { defineComponent, h, useId, type PropType, type VNode } from 'vue';
 import type { AuthProvider } from '../core/service';
 
 /** A provider's mark. An inked one takes the color of the text around it. */
 export const drawMark = (
 	icon: AuthProvider['icon'],
-	className: string,
+	className: string | undefined,
 	id: string
 ) => {
 	const box = { height: 24, width: 24 };
@@ -28,3 +28,16 @@ export const drawMark = (
 
 	return drawn;
 };
+
+export const ProviderMark = defineComponent({
+	name: 'ProviderMark',
+	props: {
+		/** `null` draws nothing. */
+		icon: Object as PropType<AuthProvider['icon']>
+	},
+	setup: (props) => {
+		const id = useId();
+
+		return () => drawMark(props.icon ?? null, undefined, id);
+	}
+});
