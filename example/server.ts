@@ -7,7 +7,13 @@ import {
 } from '@absolutejs/auth';
 import { auth } from '@absolutejs/auth/server';
 import { Elysia } from 'elysia';
+import angular from './angular.html';
+import html from './html.html';
+import htmx from './htmx.html';
 import page from './page.html';
+import { greeting } from './session';
+import svelte from './svelte.html';
+import vue from './vue.html';
 
 const setting = (name: string) => {
 	const value = process.env[name];
@@ -41,7 +47,7 @@ const app = new Elysia().use(
 				user_session_id: context.cookie.user_session_id
 			});
 
-			return context.redirect('/');
+			return context.redirect(context.originUrl ?? '/');
 		},
 		providersConfiguration: defineProvidersConfiguration({
 			absolutejs: {
@@ -57,10 +63,40 @@ const app = new Elysia().use(
 	})
 );
 
+/* What htmx puts in the page: the server knows who is signed in, so it says so. */
+const account = async (request: Request) => {
+	const status = await app.handle(
+		new Request(new URL('/oauth2/status', request.url), {
+			headers: request.headers
+		})
+	);
+	const { user }: { user?: Customer } = await status.json();
+	const email = Bun.escapeHTML(user?.email ?? '');
+
+	return new Response(
+		`<header><strong>Harbor Coffee</strong>
+			<abs-auth-dropdown user-email="${email}" hx-delete="/oauth2/signout"
+				hx-trigger="abs-sign-out" hx-swap="none"
+				hx-on::after-request="htmx.trigger(document.body, 'signed-out')">
+				<a href="#orders">Your orders</a>
+			</abs-auth-dropdown>
+		</header><h1>HTMX</h1><p>${Bun.escapeHTML(greeting(user))}</p>`,
+		{ headers: { 'content-type': 'text/html; charset=utf-8' } }
+	);
+};
+
 Bun.serve({
 	development: true,
 	fetch: (request) => app.handle(request),
 	port: PORT,
-	routes: { '/': page }
+	routes: {
+		'/': page,
+		'/account': account,
+		'/angular': angular,
+		'/html': html,
+		'/htmx': htmx,
+		'/svelte': svelte,
+		'/vue': vue
+	}
 });
 console.log(`http://localhost:${PORT}`);

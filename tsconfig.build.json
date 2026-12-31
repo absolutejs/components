@@ -1,4 +1,6 @@
 {
+	"compilerOptions": { "noEmit": false, "outDir": "dist", "rootDir": "." },
+	"exclude": ["auth/angular", "auth/svelte"],
 	"extends": "./tsconfig.json",
 	"include": ["auth"]
 }

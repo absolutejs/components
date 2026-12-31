@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { SignIn, UserButton } from '../auth/react/index';
+import { AuthDropdown, SignIn, type AuthClassNames } from '../auth/react/index';
 
 type Customer = { email: string };
 type ChoiceProps = {
@@ -27,16 +27,38 @@ const Choice = ({ name, onChoose, options, value }: ChoiceProps) => (
 	</fieldset>
 );
 
-const STYLES: Record<string, string | undefined> = {
-	'As it comes': undefined,
-	Harbor: 'harbor',
-	Ticket: 'ticket'
+type Style = { className?: string; classNames?: AuthClassNames };
+
+/* Nothing but Tailwind's own classes. */
+const WIDE =
+	'w-full rounded-full border-0 bg-linear-to-r from-fuchsia-600 to-orange-500 py-3 text-white shadow-lg shadow-fuchsia-500/30';
+const TAILWIND: AuthClassNames = {
+	avatar: 'size-11 bg-fuchsia-600 text-white ring-4 ring-fuchsia-500/25',
+	button: WIDE,
+	field: 'gap-1',
+	input: 'rounded-none border-0 border-b-2 border-fuchsia-600 px-0 text-lg',
+	label: 'text-sm font-normal text-fuchsia-700 dark:text-fuchsia-300',
+	link: 'text-sm no-underline hover:underline',
+	menu: 'rounded-3xl bg-white p-3 dark:bg-fuchsia-950',
+	other: 'rounded-full border-2 border-fuchsia-600/40',
+	panel: 'sm:w-96 rounded-3xl bg-white p-2 dark:bg-fuchsia-950',
+	root: 'bg-white dark:bg-fuchsia-950',
+	title: 'text-center text-3xl font-light',
+	trigger: 'rounded-full bg-fuchsia-600 px-6 text-white'
 };
+const STYLES: Record<string, Style> = {
+	'As it comes': {},
+	Harbor: { className: 'harbor' },
+	Ticket: { className: 'ticket' },
+	Tailwind: { classNames: TAILWIND }
+};
+const PLACES = ['Dropdown', 'On the page'];
 const THEMES = ['System', 'Light', 'Dark'];
 
 const Page = () => {
 	const [customer, setCustomer] = useState<Customer | null>();
 	const [style, setStyle] = useState('As it comes');
+	const [place, setPlace] = useState('Dropdown');
 	const [theme, setTheme] = useState('System');
 	useEffect(() => {
 		void fetch('/oauth2/status')
@@ -56,9 +78,9 @@ const Page = () => {
 		<>
 			<header>
 				<strong>Harbor Coffee</strong>
-				{customer != null && (
-					<UserButton
-						className={STYLES[style]}
+				{(customer != null || place === 'Dropdown') && (
+					<AuthDropdown
+						{...STYLES[style]}
 						links={[{ href: '#orders', label: 'Your orders' }]}
 						onSignOut={signOut}
 						user={customer}
@@ -74,6 +96,12 @@ const Page = () => {
 							: `Welcome back, ${customer.email}.`}
 					</p>
 					<Choice
+						name="Place"
+						onChoose={setPlace}
+						options={PLACES}
+						value={place}
+					/>
+					<Choice
 						name="Style"
 						onChoose={setStyle}
 						options={Object.keys(STYLES)}
@@ -86,7 +114,9 @@ const Page = () => {
 						value={theme}
 					/>
 				</div>
-				{customer === null && <SignIn className={STYLES[style]} />}
+				{customer === null && place !== 'Dropdown' && (
+					<SignIn {...STYLES[style]} />
+				)}
 			</main>
 		</>
 	);

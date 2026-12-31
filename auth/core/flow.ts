@@ -18,6 +18,8 @@ export type AuthView =
 	| 'sign-up';
 
 export type AuthFlowState = {
+	/** They are typing a backup code, not one from their authenticator app. */
+	backup: boolean;
 	busy: boolean;
 	email: string;
 	/** Where the browser is going, once it is. */
@@ -34,7 +36,7 @@ export type AuthFlowState = {
 export type AuthFlowOptions = {
 	/** Where your app starts a sign-in. A plain link to it must already work.
 	 *  @default '/oauth2/absolutejs/authorization' */
-	loginUrl?: string;
+	loginUrl?: string | (() => string | undefined);
 	/** Go to an address. @default location.assign */
 	navigate?: (url: string) => void;
 	view?: 'forgot' | 'sign-in' | 'sign-up';
@@ -45,16 +47,20 @@ export const DEFAULT_LOGIN_URL = '/oauth2/absolutejs/authorization';
 /** One sign-in on one page, without any interface. Every framework's components are drawn
  *  from its state, and so can yours be. */
 export const createAuthFlow = ({
-	loginUrl = DEFAULT_LOGIN_URL,
+	loginUrl,
 	navigate = (url) => window.location.assign(url),
 	view = 'sign-in'
 }: AuthFlowOptions = {}) => {
 	const initial: AuthFlowState = {
+		backup: false,
 		busy: false,
 		email: '',
 		purpose: 'sign-up',
 		view
 	};
+	const address = () =>
+		(typeof loginUrl === 'function' ? loginUrl() : loginUrl) ??
+		DEFAULT_LOGIN_URL;
 	let state = initial;
 	let step = '';
 	let asking: Promise<AuthOffer | undefined> | undefined;
@@ -66,7 +72,7 @@ export const createAuthFlow = ({
 
 	const ask = async () => {
 		try {
-			const offer = await askForOffer(loginUrl);
+			const offer = await askForOffer(address());
 			change({ email: state.email || offer.email, offer });
 
 			return offer;
@@ -123,7 +129,7 @@ export const createAuthFlow = ({
 				break;
 			case 'second_step':
 				({ step } = answer);
-				change({ busy: false, view: 'second-step' });
+				change({ backup: false, busy: false, view: 'second-step' });
 				break;
 		}
 	};
@@ -162,15 +168,17 @@ export const createAuthFlow = ({
 			);
 		},
 		/** The way to the hosted page, for when this one cannot. */
-		loginUrl,
+		get loginUrl() {
+			return address();
+		},
 		/** Email the code again. */
 		resend: () =>
 			send(state.purpose === 'reset' ? 'forgot' : 'sign-up', {
 				email: state.email
 			}),
-		secondStep: (code: string, isBackupCode = false) =>
+		secondStep: (code: string) =>
 			send('second-step', {
-				backup: isBackupCode ? 'yes' : 'no',
+				backup: state.backup ? 'yes' : 'no',
 				code,
 				step
 			}),
@@ -199,7 +207,9 @@ export const createAuthFlow = ({
 			return () => {
 				listeners.delete(listener);
 			};
-		}
+		},
+		useBackupCode: (backup: boolean) =>
+			change({ backup, problem: undefined })
 	};
 };
 export type AuthFlow = ReturnType<typeof createAuthFlow>;

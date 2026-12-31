@@ -10,36 +10,100 @@ same sign-in and end at the same return address, so nothing on your server chang
 They work on the addresses your app returns to. Anywhere else, people get a button to the
 hosted page.
 
-## React
+## Put it in your page
+
+One place in your header: a sign-in button that opens the form, and once somebody is signed in,
+their picture and a menu. `user` is whoever your app says is signed in, or `null`.
+
+**React**
 
 ```tsx
-import { SignIn, UserButton } from '@absolutejs/components/auth/react';
+import { AuthDropdown } from '@absolutejs/components/auth/react';
 import '@absolutejs/components/auth/styles.css';
 
-<SignIn />;
-<UserButton user={{ email: 'ann@example.com' }} onSignOut={signOut} />;
+<AuthDropdown
+	user={user}
+	onSignOut={signOut}
+	links={[{ href: '/orders', label: 'Orders' }]}
+/>;
 ```
 
-`SignIn`, `SignUp` and `ForgotPassword` lead to each other, so one is enough. They take
-`loginUrl`, `title`, `texts`, `className` and `style`.
+**Vue** (`@absolutejs/components/auth/vue`)
+
+```vue
+<AuthDropdown :user="user" @sign-out="signOut" />
+```
+
+**Svelte** (`@absolutejs/components/auth/svelte`)
+
+```svelte
+<AuthDropdown {user} onSignOut={signOut} />
+```
+
+**Angular** (`@absolutejs/components/auth/angular`)
+
+```html
+<abs-auth-dropdown [user]="user()" (signOut)="signOut()" />
+```
+
+**HTML**, with no build: load `auth/elements.js` as a module.
+
+```html
+<abs-auth-dropdown user-email="ann@example.com" sign-out-url="/oauth2/signout">
+	<a href="/orders">Orders</a>
+</abs-auth-dropdown>
+```
+
+Leave `user-email` out when nobody is signed in. `sign-out-url` is sent a `DELETE`. To end the
+session yourself, listen for `abs-sign-out`.
+
+**HTMX** (`@absolutejs/components/auth/htmx`): the same elements, wherever they are swapped in.
+
+```html
+<abs-auth-dropdown
+	user-email="ann@example.com"
+	hx-delete="/oauth2/signout"
+	hx-trigger="abs-sign-out"
+></abs-auth-dropdown>
+```
+
+`SignIn`, `SignUp` and `ForgotPassword` are the form on its own (`<abs-sign-in>` and so on), and
+`UserButton` is the menu on its own. The forms lead to each other, so one is enough.
 
 ## Make it yours
 
 It uses your page's font, and follows its light or dark `color-scheme`. The accent is the one
-chosen for your sign-in. Change the rest with variables:
+chosen for your sign-in. From a little to everything:
+
+**A few variables.** `--abs-auth-accent`, `-on-accent`, `-surface`, `-ink`, `-soft`, `-line`,
+`-problem`, `-radius`, `-gap` and `-padding`.
 
 ```css
-.abs-auth {
+:root {
 	--abs-auth-accent: #0b6e4f;
-	--abs-auth-on-accent: white;
 	--abs-auth-radius: 1.5rem;
 }
 ```
 
-Also `--abs-auth-surface`, `-ink`, `-soft`, `-line`, `-problem`, `-gap` and `-padding`. Every
-part has an `abs-auth-…` class, and your own CSS always wins over ours.
+**Your own classes on any part**, Tailwind's for example. They win over ours, whichever is
+loaded first (Tailwind 4).
 
-For an interface that is all your own, `useAuthFlow()` gives you the state and the steps.
+```tsx
+<AuthDropdown classNames={{ button: 'rounded-full bg-fuchsia-600', title: 'text-3xl' }} … />
+```
+
+In HTML it is `class-button="…"`. The parts: `root`, `title`, `problem`, `note`, `form`,
+`field`, `label`, `input`, `hint`, `button`, `others`, `divider`, `other`, `mark`, `links`,
+`link`, `badge`, and for the dropdown `dropdown`, `trigger`, `panel`, `avatar`, `menu`,
+`person`, `item`. Each is also a plain class to use in your CSS: `.abs-auth-button`.
+
+**None of our CSS.** Leave the stylesheet out, and only your styles are left.
+
+**Your own words.** `texts={{ signIn: 'Log in' }}`, or `text-sign-in="Log in"` in HTML.
+
+**Your own interface.** `useAuthFlow()` (`injectAuthFlow()` in Angular, `createAuthFlow()`
+anywhere) does the work and draws nothing. Its `screen` is what to show right now: fields,
+buttons, links and problems, and what to call when they are used.
 
 ## What opens another page
 

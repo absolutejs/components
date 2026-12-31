@@ -1,0 +1,16 @@
+{
+	"angularCompilerOptions": {
+		"compilationMode": "partial",
+		"strictInjectionParameters": true,
+		"strictTemplates": true
+	},
+	"compilerOptions": {
+		"noEmit": false,
+		"noEmitOnError": true,
+		"outDir": "dist",
+		"rootDir": "."
+	},
+	"extends": "./tsconfig.json",
+	"files": ["auth/angular/index.ts"],
+	"include": []
+}

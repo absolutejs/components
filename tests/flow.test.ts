@@ -68,7 +68,8 @@ test('a password, then the authenticator, then back to the app', async () => {
 	await flow.start();
 	await flow.signIn('ann@example.com', 'secret');
 	expect(flow.getState()).toMatchObject({ busy: false, view: 'second-step' });
-	await flow.secondStep('ABCD', true);
+	flow.useBackupCode(true);
+	await flow.secondStep('ABCD');
 	expect(sent[1]?.body).toMatchObject({ backup: 'yes', step: 'sealed' });
 	expect(visited).toEqual(['https://acme.com/callback']);
 	expect(flow.getState().busy).toBe(true);

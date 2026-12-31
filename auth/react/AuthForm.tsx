@@ -1,15 +1,18 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import type { AuthFlowOptions } from '../core/flow';
-import { DEFAULT_TEXTS, type AuthTexts } from '../core/texts';
-import { useAuthFlow } from './useAuthFlow';
-import { views } from './views';
+import { chosenColors, classOf, type AuthClassNames } from '../core/parts';
+import { valuesOf } from '../core/screen';
+import { DEFAULT_TEXTS } from '../core/texts';
+import { Field } from './Field';
+import { Mark } from './Mark';
+import { useAuthFlow, type UseAuthFlowOptions } from './useAuthFlow';
 
-export type AuthFormProps = Omit<AuthFlowOptions, 'view'> & {
+export type AuthFormProps = Omit<UseAuthFlowOptions, 'view'> & {
 	className?: string;
+	/** Your own classes, Tailwind's for example, for any of the parts. */
+	classNames?: AuthClassNames;
 	/** Colors, corners and spacing are `--abs-auth-…` variables. Set them here or in your CSS. */
 	style?: CSSProperties & Record<`--abs-auth-${string}`, string>;
-	/** Your own words, for any or all of them. */
-	texts?: Partial<AuthTexts>;
 	/** The heading, or `false` when your page has one. */
 	title?: string | false;
 };
@@ -17,47 +20,100 @@ type AuthFormInnerProps = AuthFormProps & Pick<AuthFlowOptions, 'view'>;
 
 const AuthForm = ({
 	className,
+	classNames,
 	style,
-	texts,
 	title,
-	view,
+	view = 'sign-in',
 	...options
 }: AuthFormInnerProps) => {
-	const { flow, state } = useAuthFlow({ ...options, view });
-	const words = { ...DEFAULT_TEXTS, ...texts };
-	const shown = views[state.view];
-	const { badge, colors } = state.offer ?? {};
+	const { flow, screen, state } = useAuthFlow({ ...options, view });
+	const part = (name: Parameters<typeof classOf>[0]) =>
+		classOf(name, classNames);
 	const heading =
-		title !== undefined && state.view === (view ?? 'sign-in')
-			? title
-			: words[shown.title];
+		title !== undefined && state.view === view ? title : screen.title;
+	const submit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		screen.send(valuesOf(event.currentTarget));
+	};
 
 	return (
 		<section
-			aria-label={words[shown.title]}
-			className={['abs-auth', className].filter(Boolean).join(' ')}
+			aria-label={screen.title}
+			className={[part('root'), className].filter(Boolean).join(' ')}
 			data-view={state.view}
-			style={{
-				...(colors && {
-					'--abs-auth-chosen-accent': colors.accent,
-					'--abs-auth-chosen-on-accent': colors.onAccent
-				}),
-				...style
-			}}
+			style={{ ...chosenColors(state.offer), ...style }}
 		>
-			{heading !== false && <h2>{heading}</h2>}
-			<p className="abs-auth-problem" role="alert">
-				{state.problem?.message}
+			{heading !== false && <h2 className={part('title')}>{heading}</h2>}
+			<p className={part('problem')} role="alert">
+				{screen.problem}
 			</p>
-			<shown.View
-				flow={flow}
-				key={state.view}
-				state={state}
-				texts={words}
-			/>
-			{badge === true && (
-				<p className="abs-auth-badge">
-					{words.poweredBy}{' '}
+			{screen.note !== undefined && (
+				<p className={part('note')}>{screen.note}</p>
+			)}
+			{screen.href === undefined ? (
+				// `post`, so that a form sent before the page is ready never puts a password in
+				// the address.
+				<form className={part('form')} method="post" onSubmit={submit}>
+					{screen.fields.map((field) => (
+						<Field
+							classNames={classNames}
+							email={screen.email}
+							field={field}
+							flow={flow}
+							key={field.key}
+						/>
+					))}
+					<button
+						aria-busy={screen.busy}
+						className={part('button')}
+						disabled={screen.busy}
+						type="submit"
+					>
+						{screen.button}
+					</button>
+				</form>
+			) : (
+				<a className={part('button')} href={screen.href}>
+					{screen.button}
+				</a>
+			)}
+			{screen.others.length > 0 && (
+				<div className={part('others')}>
+					<p className={part('divider')}>
+						{options.texts?.or ?? DEFAULT_TEXTS.or}
+					</p>
+					{screen.others.map(({ icon, key, label, press }) => (
+						<button
+							className={part('other')}
+							disabled={screen.busy}
+							key={key}
+							onClick={press}
+							type="button"
+						>
+							<Mark className={part('mark')} icon={icon} />
+							{label}
+						</button>
+					))}
+				</div>
+			)}
+			{screen.links.length > 0 && (
+				<div className={part('links')}>
+					{screen.links.map(({ key, label, press }) => (
+						<button
+							className={part('link')}
+							disabled={screen.busy}
+							key={key}
+							onClick={press}
+							type="button"
+						>
+							{label}
+						</button>
+					))}
+				</div>
+			)}
+			{screen.badge && (
+				<p className={part('badge')}>
+					{options.texts?.poweredBy ?? DEFAULT_TEXTS.poweredBy}{' '}
 					<a href="https://absoluteauth.com">AbsoluteJS</a>
 				</p>
 			)}

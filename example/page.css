@@ -1,3 +1,17 @@
+@import 'tailwindcss';
+@import '../auth/styles.css';
+
+@custom-variant dark {
+	@media (prefers-color-scheme: dark) {
+		&:not([data-theme='light'] *) {
+			@slot;
+		}
+	}
+	&:is([data-theme='dark'] *) {
+		@slot;
+	}
+}
+
 :root {
 	background: light-dark(#eef1ec, #14201c);
 	color: light-dark(#17231e, #edf3ee);
@@ -35,6 +49,7 @@ main {
 }
 h1 {
 	font-size: clamp(2.25rem, 5vw, 3.5rem);
+	font-weight: 700;
 	letter-spacing: -0.03em;
 	line-height: 1.05;
 	margin: 0 0 1rem;
@@ -48,13 +63,18 @@ fieldset {
 	margin: 1.25rem 0 0;
 	padding: 0;
 }
+fieldset label {
+	align-items: center;
+	display: inline-flex;
+	gap: 0.375rem;
+}
 legend {
 	font-weight: 600;
 	margin-bottom: 0.375rem;
 	padding: 0;
 }
 
-/* The same component three ways. The first is how it comes. */
+/* The same component, restyled with a few variables, or with plain CSS. */
 .harbor {
 	--abs-auth-accent: #0b6e4f;
 	--abs-auth-on-accent: #ffffff;
@@ -63,13 +83,29 @@ legend {
 }
 .ticket {
 	--abs-auth-accent: #ffd23f;
-	--abs-auth-on-accent: #111111;
 	--abs-auth-line: light-dark(#111111, #ffd23f);
+	--abs-auth-on-accent: #111111;
 	--abs-auth-radius: 0px;
-	border: 2px solid var(--abs-auth-line);
-	box-shadow: 0.5rem 0.5rem 0 var(--abs-auth-line);
 	font-family: ui-monospace, monospace;
 }
-.ticket .abs-auth-button {
+.ticket .abs-auth-button,
+.ticket .abs-auth-other,
+.ticket .abs-auth-trigger {
 	border: 2px solid var(--abs-auth-line);
+}
+.ticket .abs-auth-menu,
+.ticket .abs-auth-panel,
+.ticket.abs-auth {
+	border: 2px solid var(--abs-auth-line);
+	box-shadow: 0.5rem 0.5rem 0 var(--abs-auth-line);
+}
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	margin-bottom: 0.75rem;
+}
+nav a {
+	color: inherit;
+	text-decoration: underline;
 }
