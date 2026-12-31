@@ -54,7 +54,7 @@
 		"components": "$lib/components",
 		"hooks": "$lib/hooks",
 		"lib": "$lib",
-		"ui": "$lib/components/ui",
+		"ui": "$lib/registry/ui",
 		"utils": "$lib/utils"
 	}
 }

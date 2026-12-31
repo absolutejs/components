@@ -51,7 +51,8 @@
 			"files": [
 				{
 					"path": "registry/vue/AuthForm.vue",
-					"type": "registry:component"
+					"type": "registry:component",
+					"target": "@components/AuthForm.vue"
 				}
 			]
 		},
@@ -71,11 +72,13 @@
 			"files": [
 				{
 					"path": "registry/vue/AuthForm.vue",
-					"type": "registry:component"
+					"type": "registry:component",
+					"target": "@components/AuthForm.vue"
 				},
 				{
 					"path": "registry/vue/AuthDropdown.vue",
-					"type": "registry:component"
+					"type": "registry:component",
+					"target": "@components/AuthDropdown.vue"
 				}
 			]
 		}

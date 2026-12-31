@@ -6,9 +6,9 @@
 		type AuthFlow
 	} from '@absolutejs/components/auth/svelte';
 	import { untrack } from 'svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
+	import { Button } from '$lib/registry/ui/button/index.js';
+	import { Input } from '$lib/registry/ui/input/index.js';
+	import { Label } from '$lib/registry/ui/label/index.js';
 
 	type AuthFormProps = { flow?: AuthFlow; loginUrl?: string };
 	const { flow, loginUrl }: AuthFormProps = $props();

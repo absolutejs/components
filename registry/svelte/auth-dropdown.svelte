@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { createAuthFlow, initialsOf, type AuthUser } from '@absolutejs/components/auth/svelte';
 	import AuthForm from '$lib/components/auth-form.svelte';
-	import * as Avatar from '$lib/components/ui/avatar/index.js';
-	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-	import * as Popover from '$lib/components/ui/popover/index.js';
+	import * as Avatar from '$lib/registry/ui/avatar/index.js';
+	import { Button, buttonVariants } from '$lib/registry/ui/button/index.js';
+	import * as Popover from '$lib/registry/ui/popover/index.js';
 
 	type AuthDropdownProps = {
 		links?: { href: string; label: string }[];
